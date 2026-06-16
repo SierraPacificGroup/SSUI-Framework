@@ -92,4 +92,12 @@
   --ss-attention:#ec4899;
   --ss-attention-bg:rgba(236,72,153,.10);
   --ss-attention-border:rgba(236,72,153,.40);
+
+  /* Overlays — subtle tints/hairlines that must FLIP with the theme. On dark
+     these are white-on-dark; the light theme redefines them black-on-light.
+     Use instead of hardcoded rgba(255,255,255,.0x) surface tints, dividers, and
+     hover washes — those don't survive a theme switch. */
+  --ss-overlay-soft:rgba(255,255,255,.03);
+  --ss-overlay:rgba(255,255,255,.06);
+  --ss-overlay-strong:rgba(255,255,255,.10);
 }

@@ -1,5 +1,11 @@
-/* SalesSync UI Tokens (light theme) */
-:root{
+/* SalesSync UI Tokens (light theme).
+ *
+ * Scoped to `:root.light` (i.e. <html class="… light">) so it OVERRIDES the
+ * dark `:root` defaults from tokens.css only when the light class is present —
+ * the two theme files can be loaded together and switched by a class at
+ * runtime. Brand constants that don't change (--ss-dark, --ss-navy) are
+ * intentionally NOT redefined here; they inherit from the dark :root. */
+:root.light{
   --ss-green:#3BBA7E;
   --ss-green-dim:rgba(59,186,126,.12);
   --ss-green-glow:rgba(59,186,126,.25);
@@ -72,4 +78,10 @@
   --ss-attention:#db2777;
   --ss-attention-bg:rgba(219,39,119,.10);
   --ss-attention-border:rgba(219,39,119,.40);
+
+  /* Overlays — black-on-light counterparts to the dark theme's white-on-dark
+     tints (see tokens.css). Same token names so consumers stay theme-agnostic. */
+  --ss-overlay-soft:rgba(0,0,0,.03);
+  --ss-overlay:rgba(0,0,0,.05);
+  --ss-overlay-strong:rgba(0,0,0,.08);
 }
