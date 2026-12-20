@@ -1,6 +1,6 @@
 /* SSUI Framework Components */
 body{margin:0}
-.ss-ui{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--ss-bg);color:var(--ss-text);--ss-layout-max:1100px;--ss-content-max:1000px;--ss-content-narrow:740px}
+.ss-ui{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--ss-bg);color:var(--ss-text);--ss-layout-max:1100px;--ss-content-max:1000px;--ss-content-narrow:740px;--ss-page-max:1680px;--ss-page-narrow:900px}
 .ss-ui.ss-layout-xwide{--ss-layout-max:1440px;--ss-content-max:1340px;--ss-content-narrow:980px}
 .ss-ui *,.ss-ui *::before,.ss-ui *::after{box-sizing:border-box}
 
@@ -423,6 +423,15 @@ body{margin:0}
 
 /* Layout Primitives */
 .ss-container{max-width:var(--ss-layout-max);margin:0 auto;padding:0 2rem}
+/* App page widths: the content wrapper of one page inside an app shell (sidebar + header + main).
+   Three widths, so a page names its width instead of hardcoding a pixel value.
+   Standard grows with the browser up to --ss-page-max, so tables and wizards use a large monitor
+   without lines of text running the full width of an ultrawide one. `is-narrow` is for forms and
+   settings; `is-full` removes the cap for very wide grids. Padding belongs to the shell or the page.
+   A consumer that styles pages inline can use the tokens directly: max-width:var(--ss-page-max). */
+.ss-app-page{width:100%;max-width:var(--ss-page-max);min-width:0}
+.ss-app-page.is-narrow{max-width:var(--ss-page-narrow)}
+.ss-app-page.is-full{max-width:none}
 .ss-section{margin:2.5rem auto 0}
 .ss-section-title{text-align:center;margin-bottom:1rem}
 .ss-section-title h2{font-size:1.35rem;font-weight:800;letter-spacing:-.02em}

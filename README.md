@@ -135,6 +135,7 @@ Consumers should reference these tokens rather than hardcoding `rgba(...)`. Ligh
 - **Radius:** `--ss-r-8` `8px`, `--ss-r-10` `10px`, `--ss-r-12` `12px`
 - **Shadow:** `--ss-shadow-1` (single elevation level)
 - **Layout max width:** `--ss-layout-max` (1100px default, 1440px when `.ss-ui` has `.ss-layout-xwide`)
+- **App page width:** `--ss-page-max` (1680px, the cap a standard app page grows to) and `--ss-page-narrow` (900px, forms and settings)
 
 ---
 
@@ -203,6 +204,24 @@ Consumers should reference these tokens rather than hardcoding `rgba(...)`. Ligh
 - `.ss-grid.ss-grid-2` / `.ss-grid-3` — quick columns; `--ss-grid-gap` sets gap
 - `.ss-surface-card` — elevated card surface for content blocks
 - `.ss-ui.ss-layout-xwide` — widen max content width
+
+### App page widths
+
+For the content wrapper of a page inside an app shell (sidebar, header, main area). A page picks one of three widths instead of hardcoding a pixel value:
+
+| Class | Width | Use for |
+|---|---|---|
+| `.ss-app-page` | fills the main area, capped at `--ss-page-max` (1680px) | the default: tables, wizards, dashboards |
+| `.ss-app-page.is-narrow` | capped at `--ss-page-narrow` (900px) | forms and settings, where long lines read badly |
+| `.ss-app-page.is-full` | no cap | very wide grids |
+
+```html
+<main>
+  <div class="ss-app-page">…</div>
+</main>
+```
+
+The classes set width only; padding stays with the shell or the page. A consumer that styles pages inline can use the tokens directly (`max-width: var(--ss-page-max)`). Override a token on `.ss-ui` to change the cap for a whole app.
 
 ### Tabs
 
